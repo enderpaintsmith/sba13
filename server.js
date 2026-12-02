@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import connectDB from './config/connection.js';
+import productRoutes from './routes/productRoutes.js';
 
 // Load environment variables.
 dotenv.config();
@@ -8,9 +9,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+
 // Parse incoming JSON request bodies.
 app.use(express.json());
-
+// Mount the product router.
+app.use('/api/products', productRoutes);
 // Connect to MongoDB before starting the server.
 await connectDB();
 
